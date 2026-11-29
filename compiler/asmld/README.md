@@ -38,3 +38,8 @@ general commands
 - ztag (ver): add version tag to prior commit (vx.x.x)
 - zclean: clean build
 - zrun: run built exe
+
+dev notes
+
+- MyLog is overloaded (logging, wrn/err counting, assert), but not inclined to really change
+- shell scripts are AI generated- again, not banned, just looking to write the core pieces myself
