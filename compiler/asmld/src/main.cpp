@@ -1,18 +1,26 @@
 // Dummy
 
-#include <stdio.h>
-
-#include "Dummy/Foo.h"
 #include "version.h"
 
-int main(int argc, char* argv[]) {
-    printf("Example program at %d\n", addOne(4));
-    printf("VER %s\n", VERSION_NUMBER);
-    printf("VER %s\n", VERSION_HASH);
-    printf("VER %s\n", VERSION_DATE);
+#include "Device/MyExit.h"
+#include "Device/MyLog.h"
 
-    for (int i = 0; i < argc; i++) {
-        printf("%s\n", argv[i]);
+int main(int argc, char* argv[]) {
+    LogLvl_e log = LOGLVL_WARNING;
+    if (argc > 1) {
+        log = (LogLvl_e)(atoi((argv[1])));
     }
-    return 0;
+        MyLog_setLevel(log);
+
+    LOGE(std::string("VER ") + VERSION_NUMBER + "\n");
+    LOGE(std::string("VER ") + VERSION_HASH + "\n");
+    LOGE(std::string("VER ") + VERSION_DATE + "\n");
+
+    MyLog_log(LOGLVL_QUIET, "quiet");
+    LOGE("error\n");
+    LOGW("warning\n");
+    LOGI("info\n");
+    LOGD("debug\n");
+
+    MyExit_exit(EXITEVT_SUCCESS);
 }
