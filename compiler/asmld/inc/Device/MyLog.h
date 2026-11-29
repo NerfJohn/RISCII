@@ -11,10 +11,10 @@
 //==============================================================================
 
 // Macros for usage convenience.
-#define LOGE(msg) MyLog_log(LOGLVL_ERROR, msg)
-#define LOGW(msg) MyLog_log(LOGLVL_WARNING, msg)
-#define LOGI(msg) MyLog_log(LOGLVL_INFO, msg)
-#define LOGD(msg) MyLog_log(LOGLVL_DEBUG, msg)
+#define LOGE(msg, ...) MyLog_log(LOGLVL_ERROR, msg, ##__VA_ARGS__)
+#define LOGW(msg, ...) MyLog_log(LOGLVL_WARNING, msg, ##__VA_ARGS__)
+#define LOGI(msg, ...) MyLog_log(LOGLVL_INFO, msg, ##__VA_ARGS__)
+#define LOGD(msg, ...) MyLog_log(LOGLVL_DEBUG, msg, ##__VA_ARGS__)
 
 //==============================================================================
 // Enum for defining the different levels of logging.
@@ -32,6 +32,7 @@ typedef enum {
 void MyLog_setLevel(LogLvl_e lvl);
 
 // Log a message at a given level.
+void MyLog_log(LogLvl_e lvl, const char* msg, ...);
 void MyLog_log(LogLvl_e lvl, std::string msg);
 
 // Get number of logged warnings (since runtime).

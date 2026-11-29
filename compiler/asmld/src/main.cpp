@@ -12,9 +12,13 @@ int main(int argc, char* argv[]) {
     }
         MyLog_setLevel(log);
 
-    LOGE(std::string("VER ") + VERSION_NUMBER + "\n");
-    LOGE(std::string("VER ") + VERSION_HASH + "\n");
-    LOGE(std::string("VER ") + VERSION_DATE + "\n");
+    LOGE(std::string("SVER ") + VERSION_NUMBER + "\n");
+    LOGE(std::string("SVER ") + VERSION_HASH + "\n");
+    LOGE(std::string("SVER ") + VERSION_DATE + "\n");
+
+    LOGE("CVER: %s\n", VERSION_NUMBER);
+    LOGE("CVER: %s\n", VERSION_HASH);
+    LOGE("CVER: %s\n", VERSION_DATE);
 
     MyLog_log(LOGLVL_QUIET, "quiet");
     LOGE("error\n");

@@ -2,7 +2,8 @@
 // MyLog.cpp
 //==============================================================================
 
-#include <iostream>
+#include <cstdarg>
+#include <cstdio>
 #include "Device/MyExit.h"
 
 #include "Device/MyLog.h"
@@ -25,7 +26,7 @@ void MyLog_setLevel(LogLvl_e lvl) {
 
 //==============================================================================
 // Log a message at a given level.
-void MyLog_log(LogLvl_e lvl, std::string msg) {
+void MyLog_log(LogLvl_e lvl, const char* fmt, ...) {
     // "Skip" button.
     bool keepGoing = true;
 
@@ -38,10 +39,10 @@ void MyLog_log(LogLvl_e lvl, std::string msg) {
     string hdr = "";
     if (keepGoing) {
         switch (lvl) {
-            case LOGLVL_ERROR:   hdr = "[ERR]"; s_errCnt++; break;
-            case LOGLVL_WARNING: hdr = "[WRN]"; s_wrnCnt++; break;
-            case LOGLVL_INFO:    hdr = "[INF]";             break;
-            case LOGLVL_DEBUG:   hdr = "[DBG]";             break;
+            case LOGLVL_ERROR:   hdr = "[ERR] "; s_errCnt++; break;
+            case LOGLVL_WARNING: hdr = "[WRN] "; s_wrnCnt++; break;
+            case LOGLVL_INFO:    hdr = "[INF] ";             break;
+            case LOGLVL_DEBUG:   hdr = "[DBG] ";             break;
         }
     }
 
@@ -49,14 +50,23 @@ void MyLog_log(LogLvl_e lvl, std::string msg) {
     if (keepGoing) {
         if (0 >= hdr.length()) {
             // Logging mech itself is screwed up- assert.
-            cout << "ASSERT! MYLOG_LOG() UNKNOWN LEVEL (=" << lvl << ")" << flush;
+            printf("ASSERT! MYLOG_LOG() UNKNOWN LEVEL (=%d)\n", lvl);
             MyExit_exit(EXITEVT_ASSERT);
         }
         else {
             // Log the message.
-            cout << hdr << " " << msg << flush;
+            va_list args;
+            va_start(args, fmt);
+            vprintf(fmt, args);
+            va_end(args);
         }
     }
+}
+
+//==============================================================================
+// Log a message at a given level.
+void MyLog_log(LogLvl_e lvl, std::string msg) {
+    MyLog_log(lvl, msg.c_str());
 }
 
 //==============================================================================
