@@ -13,36 +13,49 @@ using namespace std;
 //==============================================================================
 
 // "Static Private" variables.
-static LogLvl_e s_logLvl = LOGLVL_INFO;
-static uint32_t s_wrnCnt = 0;
-static uint32_t s_errCnt = 0;
+static LogLvl_e s_logLvl   = LOGLVL_WARNING;
+static uint32_t s_wrnCnt   = 0;
+static uint32_t s_errCnt   = 0;
+static bool     s_wrnAsErr = false;
 
 //==============================================================================
-// Set the log level (affects future logs).
-void MyLog_setLevel(LogLvl_e lvl) {
-    // No bounds check- I too like to live dangerously.
-    s_logLvl = lvl;
+// Set the log level (affects future logs). Returns true on taking effect.
+bool MyLog_setLevel(LogLvl_e lvl) {
+    // Only accept changes within bounds.
+    if ((LOGLVL_MIN <= lvl) && (LOGLVL_MAX >= lvl)) {s_logLvl = lvl; return true;}
+    else                                            {                return false;}
 }
 
 //==============================================================================
-// Log a message at a given level.
+// Sets treating warnings as errors (with respect to logging- not counts).
+void MyLog_setWarnAsError(bool wrnAsErr) {
+    s_wrnAsErr = wrnAsErr;
+}
+
+//==============================================================================
+// Log a message at a given level. Still counts un-logged warnings/errors.
 void MyLog_log(LogLvl_e lvl, const char* msg, ...) {
     // "Skip" button.
     bool keepGoing = true;
 
-    // Skip if 1) silenced 2) set level too low or 3) "print silent"
-    if (LOGLVL_QUIET == s_logLvl) {keepGoing = false;}
-    if (s_logLvl     <  lvl     ) {keepGoing = false;}
-    if (LOGLVL_QUIET == lvl     ) {keepGoing = false;}
+    // Count warnings/errors regardless of logging.
+    if (LOGLVL_ERROR   == lvl) {s_errCnt++;}
+    if (LOGLVL_WARNING == lvl) {s_wrnCnt++;}
 
-    // Determine header/counts.
+    // Skip if 1) silenced 2) set level too low or 3) "print silent".
+    LogLvl_e likeLvl = (s_wrnAsErr && (LOGLVL_WARNING == lvl)) ? LOGLVL_ERROR : lvl;
+    if (LOGLVL_QUIET == s_logLvl) {keepGoing = false;}
+    if (s_logLvl     <  likeLvl ) {keepGoing = false;}
+    if (LOGLVL_QUIET == likeLvl ) {keepGoing = false;}
+
+    // Determine header (based strictly on type).
     string hdr = "";
     if (keepGoing) {
         switch (lvl) {
-            case LOGLVL_ERROR:   hdr = "[ERR] "; s_errCnt++; break;
-            case LOGLVL_WARNING: hdr = "[WRN] "; s_wrnCnt++; break;
-            case LOGLVL_INFO:    hdr = "[INF] ";             break;
-            case LOGLVL_DEBUG:   hdr = "[DBG] ";             break;
+            case LOGLVL_ERROR:   hdr = "[ERR] "; break;
+            case LOGLVL_WARNING: hdr = "[WRN] "; break;
+            case LOGLVL_INFO:    hdr = "[INF] "; break;
+            case LOGLVL_DEBUG:   hdr = "[DBG] "; break;
         }
     }
 
@@ -63,7 +76,7 @@ void MyLog_log(LogLvl_e lvl, const char* msg, ...) {
 }
 
 //==============================================================================
-// Log a message at a given level.
+// Log a message at a given level. Still counts un-logged warnings/errors.
 void MyLog_log(LogLvl_e lvl, std::string msg) {
     MyLog_log(lvl, msg.c_str());
 }

@@ -26,19 +26,27 @@
 //==============================================================================
 // Enum for defining the different levels of logging.
 typedef enum {
+    // Values.
     LOGLVL_QUIET   = 0,
     LOGLVL_ERROR   = 1,
     LOGLVL_WARNING = 2,
     LOGLVL_INFO    = 3,
-    LOGLVL_DEBUG   = 4
+    LOGLVL_DEBUG   = 4,
+
+    // Evals.
+    LOGLVL_MIN = LOGLVL_QUIET,
+    LOGLVL_MAX = LOGLVL_DEBUG
 } LogLvl_e;
 
 //==============================================================================
 
-// Set the log level (affects future logs).
-void MyLog_setLevel(LogLvl_e lvl);
+// Set the log level (affects future logs). Returns true on taking effect.
+bool MyLog_setLevel(LogLvl_e lvl);
 
-// Log a message at a given level.
+// Sets treating warnings as errors (with respect to logging- not counts).
+void MyLog_setWarnAsError(bool wrnAsErr);
+
+// Log a message at a given level. Still counts un-logged warnings/errors.
 void MyLog_log(LogLvl_e lvl, const char* msg, ...);
 void MyLog_log(LogLvl_e lvl, std::string msg);
 

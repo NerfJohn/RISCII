@@ -10,7 +10,8 @@ int main(int argc, char* argv[]) {
     if (argc > 1) {
         log = (LogLvl_e)(atoi((argv[1])));
     }
-        MyLog_setLevel(log);
+    MyLog_setLevel(log);
+    MyLog_setWarnAsError(true);
 
     LOGE(std::string("SVER ") + VERSION_NUMBER + "\n");
     LOGE(std::string("SVER ") + VERSION_HASH + "\n");
@@ -35,7 +36,9 @@ int main(int argc, char* argv[]) {
 
     MyLog_log((LogLvl_e)(10), "msh");
 
-    LOGNI("Warnings = %d, Errors = %d", MyLog_getWrnCnt(), MyLog_getErrCnt());
+    LOGNE("Warnings = %d, Errors = %d", MyLog_getWrnCnt(), MyLog_getErrCnt());
+
+    printf("%d", MyLog_getErrCnt());
 
     MyExit_exit(EXITEVT_SUCCESS);
 }
