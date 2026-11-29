@@ -26,7 +26,7 @@ void MyLog_setLevel(LogLvl_e lvl) {
 
 //==============================================================================
 // Log a message at a given level.
-void MyLog_log(LogLvl_e lvl, const char* fmt, ...) {
+void MyLog_log(LogLvl_e lvl, const char* msg, ...) {
     // "Skip" button.
     bool keepGoing = true;
 
@@ -50,14 +50,13 @@ void MyLog_log(LogLvl_e lvl, const char* fmt, ...) {
     if (keepGoing) {
         if (0 >= hdr.length()) {
             // Logging mech itself is screwed up- assert.
-            printf("ASSERT! MYLOG_LOG() UNKNOWN LEVEL (=%d)\n", lvl);
-            MyExit_exit(EXITEVT_ASSERT);
+            ASSERT(false, "MyLog_log() with Unknown level (=%d)", lvl);
         }
         else {
             // Log the message.
             va_list args;
-            va_start(args, fmt);
-            vprintf(fmt, args);
+            va_start(args, msg);
+            vprintf((hdr + msg).c_str(), args);
             va_end(args);
         }
     }
@@ -67,6 +66,28 @@ void MyLog_log(LogLvl_e lvl, const char* fmt, ...) {
 // Log a message at a given level.
 void MyLog_log(LogLvl_e lvl, std::string msg) {
     MyLog_log(lvl, msg.c_str());
+}
+
+//==============================================================================
+// Run assert check- logging (exiting as) assert if false.
+void MyLog_assert(bool cond, const char* msg, ...) {
+    // Log assert as able (at level of ERROR).
+    if ((false == cond) && (LOGLVL_ERROR <= s_logLvl)) {
+        string hdr = "ASRT! ";
+        va_list args;
+        va_start(args, msg);
+        vprintf((hdr + msg + "\n").c_str(), args); // always a newline
+        va_end(args);
+    }
+
+    // Exit on failure.
+    if (false == cond) {MyExit_exit(EXITEVT_ASSERT);}
+}
+
+//==============================================================================
+// Run assert check- logging (exiting as) assert if false.
+void MyLog_assert(bool cond, std::string msg) {
+    MyLog_assert(cond, msg.c_str());
 }
 
 //==============================================================================

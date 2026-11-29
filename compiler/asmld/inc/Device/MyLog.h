@@ -11,10 +11,17 @@
 //==============================================================================
 
 // Macros for usage convenience.
-#define LOGE(msg, ...) MyLog_log(LOGLVL_ERROR, msg, ##__VA_ARGS__)
+#define LOGE(msg, ...) MyLog_log(LOGLVL_ERROR,   msg, ##__VA_ARGS__)
 #define LOGW(msg, ...) MyLog_log(LOGLVL_WARNING, msg, ##__VA_ARGS__)
-#define LOGI(msg, ...) MyLog_log(LOGLVL_INFO, msg, ##__VA_ARGS__)
-#define LOGD(msg, ...) MyLog_log(LOGLVL_DEBUG, msg, ##__VA_ARGS__)
+#define LOGI(msg, ...) MyLog_log(LOGLVL_INFO,    msg, ##__VA_ARGS__)
+#define LOGD(msg, ...) MyLog_log(LOGLVL_DEBUG,   msg, ##__VA_ARGS__)
+
+#define LOGNE(msg, ...) MyLog_log(LOGLVL_ERROR,   (std::string(msg) + "\n").c_str(), ##__VA_ARGS__)
+#define LOGNW(msg, ...) MyLog_log(LOGLVL_WARNING, (std::string(msg) + "\n").c_str(), ##__VA_ARGS__)
+#define LOGNI(msg, ...) MyLog_log(LOGLVL_INFO,    (std::string(msg) + "\n").c_str(), ##__VA_ARGS__)
+#define LOGND(msg, ...) MyLog_log(LOGLVL_DEBUG,   (std::string(msg) + "\n").c_str(), ##__VA_ARGS__)
+
+#define ASSERT(cond, msg, ...) MyLog_assert(cond, msg, ##__VA_ARGS__)
 
 //==============================================================================
 // Enum for defining the different levels of logging.
@@ -34,6 +41,10 @@ void MyLog_setLevel(LogLvl_e lvl);
 // Log a message at a given level.
 void MyLog_log(LogLvl_e lvl, const char* msg, ...);
 void MyLog_log(LogLvl_e lvl, std::string msg);
+
+// Run assert check- logging (exiting as) assert if false.
+void MyLog_assert(bool cond, const char* msg, ...);
+void MyLog_assert(bool cond, std::string msg);
 
 // Get number of logged warnings (since runtime).
 uint32_t MyLog_getWrnCnt(void);
