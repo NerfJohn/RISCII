@@ -1,6 +1,8 @@
 // Dummy
 
-#include "version.h"
+#define VERSION_NUMBER "v0.0.1"
+#define VERSION_HASH   "devbuild"
+#define VERSION_DATE   "2026-12-29"
 
 #include "Device/MyExit.h"
 #include "Device/MyLog.h"
