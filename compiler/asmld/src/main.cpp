@@ -32,13 +32,10 @@ int main(int argc, char* argv[]) {
     LOGE(std::string("string E"));
     LOGE("fmt %s", "E");
     LOGE("cstr E");
-    LOGNE(std::string("string F"));
-    LOGNE("fmt %s", "F");
-    LOGNE("cstr F");
 
     MyLog_log((LogLvl_e)(10), "msh");
 
-    LOGNE("Warnings = %d, Errors = %d", MyLog_getWrnCnt(), MyLog_getErrCnt());
+    LOGE("Warnings = %d, Errors = %d", MyLog_getWrnCnt(), MyLog_getErrCnt());
 
     printf("%d", MyLog_getErrCnt());
 
