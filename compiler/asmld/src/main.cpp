@@ -14,6 +14,7 @@ using namespace std;
 
 int main(int argc, char* argv[]) {
 
+    /*
     LOGE("START");
     vector<CliResult> foo;
     foo.reserve(3);
@@ -27,6 +28,9 @@ int main(int argc, char* argv[]) {
     }
     LOGE("END");
     LOGE(to_string(foo.size()));
+    */
+
+    MyOpts_addLonerFlag("-h");
 
     MyExit_exit(EXITEVT_SUCCESS);
 }

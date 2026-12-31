@@ -6,6 +6,12 @@
 #define DEVICE_MYOPTS_H_
 
 #include <string>
+#include <vector>
+
+//==============================================================================
+
+// Prefix used to identify flags.
+#define MYOPTS_FLAG_PREFIX '-'
 
 //==============================================================================
 // Enum for defining types of CLI options + output on resolution.
@@ -39,5 +45,11 @@ public:
     ~CliResult();
     // (Nothing)                                                                         // Rule of 0
 };
+
+//==============================================================================
+
+// Add CLI flag to parsing. Returns true on success.
+bool MyOpts_addLonerFlag(char const* const flag_z);
+//bool MyOpts_addOptionFlag(std::string& flag, std::vector<std::string>& options);
 
 #endif // DEVICE_MYOPTS_H_

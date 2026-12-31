@@ -2,12 +2,26 @@
 // MyOpts.cpp
 //==============================================================================
 
+#include <string.h>
 #include <utility>
 #include "Device/MyLog.h"
 
 #include "Device/MyOpts.h"
 
 using namespace std;
+
+//==============================================================================
+// Internal type for storing flag information.
+typedef struct {
+    CliOpt_e       m_type; // type of flag
+    string         m_flag; // flag (w/o prefix)
+    vector<string> m_opts; // value options (if option flag)
+} MyOptRecord_t;
+
+//==============================================================================
+
+// Record of flags.
+static vector<MyOptRecord_t> s_records;
 
 //==============================================================================
 // (De)Constructors (Constructor).
@@ -47,6 +61,9 @@ CliResult& CliResult::operator=(CliResult&& src) {
     // TEMP
     LOGE("MOVE ASSIGN %s %s", m_arg.c_str(), m_value.c_str());
     m_arg = "Moved";
+
+    // Return.
+    return *this;
 }
 
 //==============================================================================
@@ -76,6 +93,9 @@ CliResult& CliResult::operator=(CliResult const& src) {
     // TEMP
     LOGE("COPY ASSIGN %s %s", m_arg.c_str(), m_value.c_str());
     m_arg = "Copied";
+
+    // Return.
+    return *this;
 }
 
 //==============================================================================
@@ -83,4 +103,43 @@ CliResult& CliResult::operator=(CliResult const& src) {
 CliResult::~CliResult() {
     // TEMP
     LOGE("DCON %s %s", m_arg.c_str(), m_value.c_str());
+}
+
+//==============================================================================
+// Add CLI flag to parsing. Returns true on success.
+bool MyOpts_addLonerFlag(char const* const flag_z) {
+    // Result.
+    bool res = true;
+
+    // "Trim" prefix.
+    char const* trimFlag = flag_z;
+    while ((*trimFlag != '\0') && (*trimFlag == MYOPTS_FLAG_PREFIX)) {trimFlag++;}
+    LOGE(trimFlag);
+
+    // Add (if new).
+    for (MyOptRecord_t record : s_records) {
+        if (strcmp(record.m_flag.c_str(), trimFlag) == 0) {
+            res = false; 
+            break;
+        }
+    }
+    if (true == res) {s_records.push_back({CLIOPT_LONER, string(trimFlag), {}});}
+
+    // TEMP.
+    for (MyOptRecord_t i : s_records) {
+        LOGE("{%d, %s, %d}", i.m_type, i.m_flag.c_str(), i.m_opts.size());
+    }
+
+    // Return.
+    return res;
+}
+
+//==============================================================================
+// Add CLI flag to parsing. Returns true on success.
+bool MyOpts_addOptionFlag(std::string& flag, std::vector<std::string>& options) {
+    // Result.
+    bool res = true;
+
+    // Return.
+    return res;
 }
