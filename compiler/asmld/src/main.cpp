@@ -30,7 +30,10 @@ int main(int argc, char* argv[]) {
     LOGE(to_string(foo.size()));
     */
 
-    MyOpts_addLonerFlag("-h");
+    LOGE(to_string(MyOpts_addLonerFlag("-h")));
+    LOGE(to_string(MyOpts_addLonerFlag("--h")));
+    LOGE(to_string(MyOpts_addOptionFlag("------ll", {"error", "warning"})));
+    LOGE(to_string(MyOpts_addOptionFlag("-ll", {"error", "warning"})));
 
     MyExit_exit(EXITEVT_SUCCESS);
 }
