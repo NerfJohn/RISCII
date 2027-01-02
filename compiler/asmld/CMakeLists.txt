@@ -12,7 +12,7 @@ file(GLOB build_sources
 	${PROJ_ROOT}/src/*/*.cpp
 )
 file(GLOB build_includes
-	${PROJ_ROOT}/inc
+	${PROJ_ROOT}/src
 )
 
 # Add souces/includes to build.

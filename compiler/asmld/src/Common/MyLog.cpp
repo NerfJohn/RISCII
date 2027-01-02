@@ -4,9 +4,9 @@
 
 #include <cstdarg>
 #include <cstdio>
-#include "Device/MyExit.h"
+#include "Common/include/MyExit.h"
 
-#include "Device/MyLog.h"
+#include "Common/include/MyLog.h"
 
 using namespace std;
 

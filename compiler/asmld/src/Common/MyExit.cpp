@@ -4,7 +4,7 @@
 
 #include <stdlib.h>
 
-#include "Device/MyExit.h"
+#include "Common/include/MyExit.h"
 
 using namespace std;
 

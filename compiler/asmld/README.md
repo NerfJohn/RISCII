@@ -58,3 +58,8 @@ dev notes
     - for AST steps:
         - option 1: visitor pattern (may be fun to try!)
         - option 2: each nodes handles its own stuff
+
+- (/src)
+    - main.cpp
+    - common
+    - cli

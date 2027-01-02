@@ -2,8 +2,8 @@
 // MyExit.h
 //==============================================================================
 
-#ifndef DEVICE_MYEXIT_H_
-#define DEVICE_MYEXIT_H_
+#ifndef COMMON_MYEXIT_H_
+#define COMMON_MYEXIT_H_
 
 //==============================================================================
 // Enum for defining the different reasons for exiting the program.
@@ -17,4 +17,4 @@ typedef enum {
 // Exit program execution (does NOT return).
 void MyExit_exit(ExitEvt_e code);
 
-#endif // DEVICE_MYEXIT_H_
+#endif // COMMON_MYEXIT_H_

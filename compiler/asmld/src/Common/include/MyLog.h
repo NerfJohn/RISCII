@@ -2,8 +2,8 @@
 // MyLog.h
 //==============================================================================
 
-#ifndef DEVICE_MYLOG_H_
-#define DEVICE_MYLOG_H_
+#ifndef COMMON_MYLOG_H_
+#define COMMON_MYLOG_H_
 
 #include <stdint.h>
 #include <string>
@@ -55,4 +55,4 @@ uint32_t MyLog_getWrnCnt(void);
 // Get number of logged errors (since runtime).
 uint32_t MyLog_getErrCnt(void);
 
-#endif // DEVICE_MYLOG_H_
+#endif // COMMON_MYLOG_H_

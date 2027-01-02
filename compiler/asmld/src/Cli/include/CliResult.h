@@ -1,31 +1,12 @@
 //==============================================================================
-// MyOpts.h
+// CliResult.h
 //==============================================================================
 
-#ifndef DEVICE_MYOPTS_H_
-#define DEVICE_MYOPTS_H_
+#ifndef CLI_CLIRESULT_H_
+#define CLI_CLIRESULT_H_
 
 #include <string>
-#include <vector>
-
-//==============================================================================
-
-// Prefix used to identify flags.
-#define MYOPTS_FLAG_PREFIX '-'
-
-//==============================================================================
-// Enum for defining types of CLI options + output on resolution.
-typedef enum {
-    // Input/Output Options.
-    CLIOPT_LONER   = 0,
-    CLIOPT_OPTION  = 1,
-
-    // Output Options.
-    CLIOPT_FILE    = 3,
-    CLIOPT_UNKNOWN = 4,
-    CLIOPT_NOT_ANS = 5,
-    CLIOPT_MISSING = 6
-} CliOpt_e;
+#include "Cli/include/CliOpt_e.h"
 
 //==============================================================================
 // Result produced from parsing CLI arguments.
@@ -46,10 +27,4 @@ public:
     // (Nothing)                                                                         // Rule of 0
 };
 
-//==============================================================================
-
-// Add CLI flag to parsing. Returns true on success.
-bool MyOpts_addLonerFlag(std::string const flag);
-bool MyOpts_addOptionFlag(std::string const flag, std::vector<std::string> opts);
-
-#endif // DEVICE_MYOPTS_H_
+#endif // CLI_CLIRESULT_H_
