@@ -43,3 +43,18 @@ dev notes
 
 - MyLog is overloaded (logging, wrn/err counting, assert), but not inclined to really change
 - shell scripts are AI generated- again, not banned, just looking to write the core pieces myself
+
+---
+
+- Structure Strategy: Component Driven
+    - Try out organizing the code by step/module/etc
+    - one "common/platform" module to cover basics
+        - logging
+        - exiting
+        - data model
+    - others handle steps of the program (called by main)
+        - CLI parsing
+        - lexing
+    - for AST steps:
+        - option 1: visitor pattern (may be fun to try!)
+        - option 2: each nodes handles its own stuff
