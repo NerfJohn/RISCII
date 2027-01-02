@@ -49,7 +49,7 @@ public:
 //==============================================================================
 
 // Add CLI flag to parsing. Returns true on success.
-bool MyOpts_addLonerFlag(char const* const flag_z);
-bool MyOpts_addOptionFlag(char const* const flag_z, std::vector<std::string> opts_z);
+bool MyOpts_addLonerFlag(std::string const flag);
+bool MyOpts_addOptionFlag(std::string const flag, std::vector<std::string> opts);
 
 #endif // DEVICE_MYOPTS_H_

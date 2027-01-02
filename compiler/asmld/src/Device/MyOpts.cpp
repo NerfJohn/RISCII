@@ -107,12 +107,12 @@ CliResult::~CliResult() {
 
 //==============================================================================
 // Add CLI flag to parsing. Returns true on success.
-bool MyOpts_addLonerFlag(char const* const flag_z) {
+bool MyOpts_addLonerFlag(std::string const flag) {
     // Result.
     bool res = true;
 
     // "Trim" prefix.
-    char const* trimFlag = flag_z;
+    char const* trimFlag = flag.c_str();
     while ((*trimFlag != '\0') && (*trimFlag == MYOPTS_FLAG_PREFIX)) {trimFlag++;}
 
     // Add (if new).
@@ -135,12 +135,12 @@ bool MyOpts_addLonerFlag(char const* const flag_z) {
 
 //==============================================================================
 // Add CLI flag to parsing. Returns true on success.
-bool MyOpts_addOptionFlag(char const* const flag_z, std::vector<std::string> opts_z) {
+bool MyOpts_addOptionFlag(std::string const flag, std::vector<std::string> opts) {
     // Result.
     bool res = true;
 
     // "Trim" prefix.
-    char const* trimFlag = flag_z;
+    char const* trimFlag = flag.c_str();
     while ((*trimFlag != '\0') && (*trimFlag == MYOPTS_FLAG_PREFIX)) {trimFlag++;}
 
     // Add (if new).
@@ -150,7 +150,7 @@ bool MyOpts_addOptionFlag(char const* const flag_z, std::vector<std::string> opt
             break;
         }
     }
-    if (true == res) {s_records.push_back({CLIOPT_LONER, trimFlag, opts_z});}
+    if (true == res) {s_records.push_back({CLIOPT_LONER, trimFlag, opts});}
 
     // TEMP.
     for (MyOptRecord_t i : s_records) {
